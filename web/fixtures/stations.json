@@ -1,0 +1,38 @@
+[
+  {
+    "id": "main-1011",
+    "repoId": "codefreq-demo",
+    "branchName": "main",
+    "frequency": "101.1",
+    "displayName": "Main 101.1",
+    "riskLevel": "low",
+    "currentMode": "default"
+  },
+  {
+    "id": "dev-1023",
+    "repoId": "codefreq-demo",
+    "branchName": "dev",
+    "frequency": "102.3",
+    "displayName": "Dev 102.3",
+    "riskLevel": "medium",
+    "currentMode": "default"
+  },
+  {
+    "id": "checkout-1037",
+    "repoId": "codefreq-demo",
+    "branchName": "checkout",
+    "frequency": "103.7",
+    "displayName": "Checkout 103.7",
+    "riskLevel": "high",
+    "currentMode": "default"
+  },
+  {
+    "id": "hotfix-9110",
+    "repoId": "codefreq-demo",
+    "branchName": "hotfix",
+    "frequency": "911.0",
+    "displayName": "Hotfix 911.0",
+    "riskLevel": "high",
+    "currentMode": "default"
+  }
+]

@@ -1,0 +1,28 @@
+# macOS / editor junk
+.DS_Store
+.DS_Store?
+*.swp
+Thumbs.db
+
+# Node dependencies (web/ also has its own .gitignore)
+node_modules/
+
+# Secrets / local env — NEVER commit real keys
+.env
+.env.local
+.env.*.local
+
+# Valence credentials export (looks like an API key — keep it out of git)
+valence key and doc/
+*Key*.csv
+
+# Build output
+.next/
+out/
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log*

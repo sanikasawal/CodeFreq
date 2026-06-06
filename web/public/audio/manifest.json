@@ -1,0 +1,129 @@
+{
+  "dev-1023__golive__default": {
+    "url": "/audio/generated/dev-1023__golive__default__0__rj_anchor.mp3",
+    "transcript": "RJ Anchor: You are tuned into Code Freak FM, live from Dev 102.3. Since the last check-in, three commits landed and one pull request opened. Top story: checkout is moving forward, but Patch Desk is watching one risky line in the billing flow.",
+    "segments": [
+      {
+        "speaker": "RJ Anchor",
+        "text": "You are tuned into Code Freak FM, live from Dev 102.3. Since the last check-in, three commits landed and one pull request opened. Top story: checkout is moving forward, but Patch Desk is watching one risky line in the billing flow.",
+        "highlight": {
+          "filePath": "app/api/checkout.ts",
+          "startLine": 47,
+          "endLine": 47,
+          "reason": "user can be null before reading subscriptionId",
+          "riskLevel": "high"
+        },
+        "voiceId": "st7NwhTPEzqo2riw7qWC",
+        "audioUrl": "/audio/generated/dev-1023__golive__default__0__rj_anchor.mp3"
+      }
+    ],
+    "highlights": [
+      {
+        "filePath": "app/api/checkout.ts",
+        "startLine": 47,
+        "endLine": 47,
+        "reason": "user can be null before reading subscriptionId",
+        "riskLevel": "high"
+      }
+    ]
+  },
+  "dev-1023__golive__skeptic": {
+    "url": "/audio/generated/dev-1023__golive__skeptic__0__skeptic.mp3",
+    "transcript": "Skeptic: Skeptic desk here. I would not merge this yet. This PR assumes a user exists before reading subscriptionId. That is exactly the kind of edge case that becomes a production crash.",
+    "segments": [
+      {
+        "speaker": "Skeptic",
+        "text": "Skeptic desk here. I would not merge this yet. This PR assumes a user exists before reading subscriptionId. That is exactly the kind of edge case that becomes a production crash.",
+        "highlight": {
+          "filePath": "app/api/checkout.ts",
+          "startLine": 47,
+          "endLine": 47,
+          "reason": "user can be null before reading subscriptionId",
+          "riskLevel": "high"
+        },
+        "voiceId": "pqHfZKP75CvOlQylNhV4",
+        "audioUrl": "/audio/generated/dev-1023__golive__skeptic__0__skeptic.mp3"
+      }
+    ],
+    "highlights": [
+      {
+        "filePath": "app/api/checkout.ts",
+        "startLine": 47,
+        "endLine": 47,
+        "reason": "user can be null before reading subscriptionId",
+        "riskLevel": "high"
+      }
+    ]
+  },
+  "dev-1023__senior_junior__default": {
+    "url": "/audio/generated/dev-1023__senior_junior__default__0__senior_developer.mp3",
+    "transcript": "Senior Developer: This branch updates checkout, which connects our user record to Stripe subscription data.\n\nJunior Developer: Wait, why is that risky?\n\nSenior Developer: Because payment code has to handle missing users, expired sessions, and failed Stripe lookups. Right now this branch handles the happy path, but not the missing-user case.\n\nJunior Developer: So what should I review first?\n\nSenior Developer: Start with app/api/checkout.ts, especially the line that reads user.subscriptionId.",
+    "turns": [
+      {
+        "speaker": "Senior Developer",
+        "text": "This branch updates checkout, which connects our user record to Stripe subscription data.",
+        "audioUrl": "/audio/generated/dev-1023__senior_junior__default__0__senior_developer.mp3"
+      },
+      {
+        "speaker": "Junior Developer",
+        "text": "Wait, why is that risky?",
+        "audioUrl": "/audio/generated/dev-1023__senior_junior__default__1__junior_developer.mp3"
+      },
+      {
+        "speaker": "Senior Developer",
+        "text": "Because payment code has to handle missing users, expired sessions, and failed Stripe lookups. Right now this branch handles the happy path, but not the missing-user case.",
+        "audioUrl": "/audio/generated/dev-1023__senior_junior__default__2__senior_developer.mp3"
+      },
+      {
+        "speaker": "Junior Developer",
+        "text": "So what should I review first?",
+        "audioUrl": "/audio/generated/dev-1023__senior_junior__default__3__junior_developer.mp3"
+      },
+      {
+        "speaker": "Senior Developer",
+        "text": "Start with app/api/checkout.ts, especially the line that reads user.subscriptionId.",
+        "audioUrl": "/audio/generated/dev-1023__senior_junior__default__4__senior_developer.mp3"
+      }
+    ],
+    "reviewChecklist": [
+      "Guard the null user before the Stripe lookup in app/api/checkout.ts (line 47)",
+      "Add a test for the missing-user case in the checkout flow",
+      "Confirm error handling when stripe.subscriptions.retrieve rejects"
+    ],
+    "highlights": [
+      {
+        "filePath": "app/api/checkout.ts",
+        "startLine": 47,
+        "endLine": 47,
+        "reason": "user can be null before reading subscriptionId",
+        "riskLevel": "high"
+      }
+    ]
+  },
+  "dev-1023__nadia__default": {
+    "url": "/audio/generated/dev-1023__nadia__default__0__nadia.mp3",
+    "transcript": "Nadia: Nadia's Corner. Ask one senior backend engineer to review this with the author. Keep the message blameless: the flow is nearly ready, but payment-adjacent code needs one extra safety check. In standup, frame it as one guard and one test before merge.",
+    "segments": [
+      {
+        "speaker": "Nadia",
+        "text": "Nadia's Corner. Ask one senior backend engineer to review this with the author. Keep the message blameless: the flow is nearly ready, but payment-adjacent code needs one extra safety check. In standup, frame it as one guard and one test before merge.",
+        "voiceId": "EXAVITQu4vr4xnSDxMaL",
+        "audioUrl": "/audio/generated/dev-1023__nadia__default__0__nadia.mp3"
+      }
+    ],
+    "highlights": []
+  },
+  "dev-1023__human_drop__default": {
+    "url": "/audio/generated/dev-1023__human_drop__default__0__rj_anchor.mp3",
+    "transcript": "RJ Anchor: New developer drop from Vishal: checkout is ready for review, with focus requested on missing-user behavior before Stripe lookup.",
+    "segments": [
+      {
+        "speaker": "RJ Anchor",
+        "text": "New developer drop from Vishal: checkout is ready for review, with focus requested on missing-user behavior before Stripe lookup.",
+        "voiceId": "st7NwhTPEzqo2riw7qWC",
+        "audioUrl": "/audio/generated/dev-1023__human_drop__default__0__rj_anchor.mp3"
+      }
+    ],
+    "highlights": []
+  }
+}

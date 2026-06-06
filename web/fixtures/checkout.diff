@@ -1,0 +1,15 @@
+diff --git a/app/api/checkout.ts b/app/api/checkout.ts
+index 1a2b3c4..5d6e7f8 100644
+--- a/app/api/checkout.ts
++++ b/app/api/checkout.ts
+@@ -40,9 +40,12 @@ export async function POST(req: Request) {
+   const session = await getSession(req);
+   const body = await req.json();
+   const userId = body.userId as string;
+   const planId = body.planId as string;
+
++  const user = await db.user.findUnique({ where: { id: userId } });
++
++  const subscription = await stripe.subscriptions.retrieve(user.subscriptionId);
+   return Response.json({ ok: true, subscription });
+ }

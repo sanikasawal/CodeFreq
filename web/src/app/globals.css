@@ -1,0 +1,406 @@
+@import "tailwindcss";
+
+/*
+  CodeFreq design system — MINIMAL TWO-COLOR theme.
+  Background = #FFFAF0 (warm off-white). Everything else = #E03F4F (one red).
+  NO greys, NO blacks. Hierarchy comes from OPACITY of the red, weight, and size.
+  The ONLY gradient in the entire app is the player ".orb-sphere" (red sphere).
+  Tailwind v4: tokens live in @theme; no tailwind.config.
+*/
+
+@theme {
+  /* ---- Fonts (wired by next/font in layout.tsx) — ⟵ SWAP FONTS HERE ---- */
+  --font-sans: var(--font-display-family); /* Open Sans */
+  --font-mono: var(--font-display-family); /* one family (clean, minimal) */
+  --font-display: var(--font-display-family); /* Open Sans (display) */
+
+  /* ---- The TWO colors ---- */
+  --color-canvas: #fffaf0; /* page background */
+  --color-canvas-raised: #fffaf0; /* raised panels (flat, same warm white) */
+  --color-ink: #e03f4f; /* ALL content: text / icons / lines */
+  --color-ink-dim: rgba(224, 63, 79, 0.65); /* secondary text */
+  --color-ink-faint: rgba(224, 63, 79, 0.42); /* tertiary text / captions */
+  --color-hairline: rgba(224, 63, 79, 0.18); /* borders / dividers */
+
+  /* ---- Accent + risk all collapse to the single red ---- */
+  --color-accent-pink: #e03f4f;
+  --color-accent-rose: #e03f4f;
+  --color-accent-coral: #e03f4f;
+  --color-accent-amber: #e03f4f;
+  --color-accent: #e03f4f;
+  --color-risk-low: #e03f4f;
+  --color-risk-medium: #e03f4f;
+  --color-risk-high: #e03f4f;
+
+  /* ---- Radius scale ---- */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-2xl: 28px;
+
+  /* Magic UI Ripple — staggered per-circle via --i (set inline on each ring). */
+  --animate-ripple: ripple var(--duration, 2.6s) ease calc(var(--i, 0) * 0.2s) infinite;
+}
+
+@keyframes ripple {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+}
+
+:root {
+  /* No gradients anywhere except the orb. Legacy refs degrade to a solid fill. */
+  --gradient-accent: #e03f4f;
+  --background: #fffaf0;
+  --foreground: #e03f4f;
+}
+
+@layer base {
+  html {
+    background: var(--color-canvas);
+    color-scheme: light;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: #fffaf0;
+  }
+}
+
+@layer components {
+  /* ---- Cards: FLAT (no glass / no blur). Faint red tint + red hairline. ---- */
+  .frosted {
+    background: rgba(224, 63, 79, 0.035);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-lg);
+  }
+  .frosted-strong {
+    background: rgba(224, 63, 79, 0.05);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-xl);
+  }
+
+  /* ---- Risk-ambient washes are removed in the 2-color theme (no-op). ---- */
+  .risk-ambient,
+  .risk-ambient-low,
+  .risk-ambient-medium,
+  .risk-ambient-high {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .risk-ambient::before,
+  .risk-ambient::after {
+    content: none;
+  }
+
+  /* =====================================================================
+     PLAYER — a FLAT circle (same language as the dial) with an animated
+     waveform inside. No gradients anywhere. Sized by inline width/height.
+     ===================================================================== */
+  .player-circle {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid var(--color-accent);
+    background: rgba(224, 63, 79, 0.04);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    position: relative;
+  }
+  .player-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--color-accent);
+    text-align: center;
+    line-height: 1.1;
+  }
+  .wave {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 40%;
+  }
+  .wave-bar {
+    width: 4px;
+    height: 100%;
+    border-radius: 9999px;
+    background: var(--color-accent);
+    transform: scaleY(0.3);
+    transform-origin: center;
+    will-change: transform;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  }
+  /* No gradients: these legacy helpers render a SOLID accent color. */
+  .text-gradient-accent {
+    color: var(--color-accent);
+  }
+  .bg-gradient-accent {
+    background: var(--color-accent);
+  }
+}
+
+/* =====================================================================
+   Shiki code highlighting (lib/shiki.ts emits these classes). Recolored to
+   the single red so any surviving code render stays on-palette.
+   ===================================================================== */
+.shiki,
+pre.shiki {
+  background: transparent !important;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  tab-size: 2;
+  overflow-x: auto;
+}
+.shiki code {
+  display: block;
+}
+.shiki .line {
+  display: inline-block;
+  width: 100%;
+  padding: 0 0.75rem;
+}
+
+.codefreq-highlight {
+  position: relative;
+  background: rgba(224, 63, 79, 0.16);
+  box-shadow: inset 3px 0 0 0 var(--color-accent);
+  animation: codefreq-pulse 1.8s ease-in-out infinite;
+}
+@keyframes codefreq-pulse {
+  0%,
+  100% {
+    background: rgba(224, 63, 79, 0.12);
+  }
+  50% {
+    background: rgba(224, 63, 79, 0.24);
+  }
+}
+
+.shiki .line.diff {
+  margin: 0;
+  padding-left: 1.5rem;
+  position: relative;
+}
+.shiki .line.diff.add {
+  background: rgba(224, 63, 79, 0.12);
+  box-shadow: inset 2px 0 0 0 var(--color-accent);
+}
+.shiki .line.diff.add::before {
+  content: "+";
+  position: absolute;
+  left: 0.5rem;
+  color: var(--color-accent);
+}
+.shiki .line.diff.remove {
+  background: rgba(224, 63, 79, 0.08);
+  box-shadow: inset 2px 0 0 0 var(--color-ink-faint);
+  opacity: 0.7;
+}
+.shiki .line.diff.remove::before {
+  content: "−";
+  position: absolute;
+  left: 0.5rem;
+  color: var(--color-ink-faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .codefreq-highlight {
+    animation: none;
+  }
+}
+
+/* =====================================================================
+   Misc utilities
+   ===================================================================== */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* The dial is drag-to-tune: grab affordance + no text selection. */
+.dial-surface {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.dial-surface:active {
+  cursor: grabbing;
+}
+
+/* =====================================================================
+   Bottom dock (macOS-style). Magnify is JS-assisted (anime.js) but the base
+   hover lift is CSS for reliability. Flat 2-color.
+   ===================================================================== */
+.dock {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 9999px;
+  border: 1px solid var(--color-hairline);
+  background: rgba(255, 250, 240, 0.85);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.dock-item {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 44px;
+  width: 44px;
+  border-radius: 14px;
+  color: var(--color-accent);
+  transition:
+    transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 0.18s ease;
+  transform-origin: bottom center;
+}
+.dock-item:hover {
+  transform: translateY(-6px) scale(1.18);
+  background: rgba(224, 63, 79, 0.08);
+}
+.dock-item[data-active="true"] {
+  background: rgba(224, 63, 79, 0.1);
+}
+.dock-item[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  height: 4px;
+  width: 4px;
+  border-radius: 9999px;
+  background: var(--color-accent);
+}
+.dock-tip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  white-space: nowrap;
+  border-radius: 9999px;
+  border: 1px solid var(--color-hairline);
+  background: var(--color-canvas);
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-accent);
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+  pointer-events: none;
+}
+.dock-item:hover .dock-tip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock-item,
+  .dock-item:hover {
+    transform: none;
+  }
+}
+
+/* =====================================================================
+   Home screen — live signal motion (LIVE blip, dial hub bloom, ticker).
+   Red-on-cream only; the hub bloom is a BLURRED SOLID (not a gradient),
+   so the no-gradient rule still holds. All disabled under reduced-motion.
+   ===================================================================== */
+@keyframes cf-blip {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(0.62);
+  }
+}
+.cf-live-dot {
+  animation: cf-blip 1.6s ease-in-out infinite;
+}
+
+@keyframes cf-halo {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(0.85);
+    opacity: 0.32;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.18);
+    opacity: 0.58;
+  }
+}
+.cf-hub-halo {
+  animation: cf-halo 2.8s ease-in-out infinite;
+}
+
+@keyframes cf-ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.cf-ticker-track {
+  display: inline-flex;
+  width: max-content;
+  animation: cf-ticker 30s linear infinite;
+}
+.cf-ticker-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-live-dot,
+  .cf-hub-halo,
+  .cf-ticker-track {
+    animation: none;
+  }
+}
