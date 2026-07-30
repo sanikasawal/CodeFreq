@@ -7,10 +7,16 @@ Thumbs.db
 # Node dependencies (web/ also has its own .gitignore)
 node_modules/
 
+# Editor / tooling local state
+.vscode/
+.idea/
+*.iml
+.claude/settings.local.json
+
 # Secrets / local env — NEVER commit real keys
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 
 # Valence credentials export (looks like an API key — keep it out of git)
 valence key and doc/
@@ -21,6 +27,16 @@ valence key and doc/
 out/
 dist/
 build/
+coverage/
+*.tsbuildinfo
+
+# Deploy tooling
+.vercel
+
+# Generated docs / exports
+BACKEND_ENDPOINTS.md
+CLAUDE.md
+*.zip
 
 # Logs
 *.log
